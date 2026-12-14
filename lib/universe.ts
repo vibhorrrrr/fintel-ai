@@ -60,7 +60,7 @@ export const universe: Stock[] = [
 
 export function findStock(query: string) {
   const normalized = query.toUpperCase().replace(/[^A-Z0-9&]/g, "");
-  return nifty50.find((stock) => {
+  return universe.find((stock) => {
     const terms = [stock.symbol, stock.company, ...(stock.aliases ?? [])];
     return terms.some((term) => {
       const candidate = term.toUpperCase().replace(/[^A-Z0-9&]/g, "");

@@ -65,6 +65,13 @@ function riskOf(entry: StockEntry, indexCloses: (number | null)[]): Risk {
   };
 }
 
+/** Yahoo's chartPreviousClose is the close before the requested range, so
+ *  the day's reference is taken from the series itself. */
+function previousClose(closes: (number | null)[]): number | null {
+  for (let i = closes.length - 2; i >= 0; i--) if (closes[i] != null) return closes[i];
+  return null;
+}
+
 const pctText = (x: number) => `${x >= 0 ? "+" : ""}${(x * 100).toFixed(1)}%`;
 
 function thesis(r: Omit<Report, "thesis">): Report["thesis"] {
@@ -88,7 +95,7 @@ function thesis(r: Omit<Report, "thesis">): Report["thesis"] {
 
   const v = r.valuation;
   const valuationText = v.fairValue
-    ? `Median of ${v.models.filter((m) => m.value).length} models puts fair value at ₹${Math.round(v.fairValue).toLocaleString("en-IN")} (${pctText(v.upside!)}), with a model range of ₹${Math.round(v.low!).toLocaleString("en-IN")}–₹${Math.round(v.high!).toLocaleString("en-IN")}.`
+    ? `A weighted blend of ${v.models.filter((m) => m.value).length} models puts fair value at ₹${Math.round(v.fairValue).toLocaleString("en-IN")} (${pctText(v.upside!)}), with a model range of ₹${Math.round(v.low!).toLocaleString("en-IN")}–₹${Math.round(v.high!).toLocaleString("en-IN")}.`
     : "No valuation model applies: earnings are negative or unreported, so Fintel does not publish a fair value.";
   const s = r.simulation;
   const riskText = `Across ${s.paths.toLocaleString("en-IN")} bootstrapped one-year paths, the middle 80% of outcomes lands between ₹${Math.round(s.terminal.p10).toLocaleString("en-IN")} and ₹${Math.round(s.terminal.p90).toLocaleString("en-IN")}; ${(s.probLoss20 * 100).toFixed(0)}% of paths lose more than a fifth.`;
@@ -147,7 +154,7 @@ export function getReport(symbol: string): Report | null {
     }))
     .sort((a, b) => b.composite - a.composite);
 
-  const prev = entry.previousClose;
+  const prev = previousClose(entry.closes);
   const base: Omit<Report, "thesis"> = {
     symbol,
     company: stock.company,
@@ -242,7 +249,7 @@ export function marketSummary() {
   const snap = snapshot();
   const closes = snap.index.closes;
   const last = closes[closes.length - 1] as number;
-  const prev = snap.index.previousClose ?? (closes[closes.length - 2] as number);
+  const prev = previousClose(closes) ?? last;
   const rows = screen();
   const advancers = rows.filter((r) => (r.changePct ?? 0) > 0).length;
   return {

@@ -82,7 +82,7 @@ export function valuation(
 
   models.push({
     key: "earnings",
-    label: "Two-stage earnings",
+    label: "Earnings model",
     value: eps ? earningsPower(eps, g, r, f?.roe ?? null) : null,
     note: eps
       ? `${(g * 100).toFixed(1)}% growth fading to ${(TERMINAL_GROWTH * 100).toFixed(0)}% over ${FADE_YEARS} years, discounted at ${(r * 100).toFixed(1)}%`

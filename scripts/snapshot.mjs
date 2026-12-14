@@ -69,7 +69,7 @@ async function history(symbol) {
   return {
     rows,
     price: r.meta?.regularMarketPrice ?? rows.at(-1)?.[1],
-    previousClose: r.meta?.chartPreviousClose ?? null,
+    previousClose: rows.length > 1 ? rows[rows.length - 2][1] : null,
     high52: r.meta?.fiftyTwoWeekHigh ?? null,
     low52: r.meta?.fiftyTwoWeekLow ?? null,
   };
