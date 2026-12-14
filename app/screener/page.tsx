@@ -12,7 +12,7 @@ export default function ScreenerPage() {
     <div className="wrap" style={{ paddingTop: 40, paddingBottom: 60 }}>
       <div className="sec-head">
         <div>
-          <span className="eyebrow">Screener · {dateLabel(m.asOf)}</span>
+          <span className="eyebrow">Screener, as of {dateLabel(m.asOf)}</span>
           <h1 className="h-sec" style={{ fontSize: 34, letterSpacing: "-0.035em", marginTop: 8 }}>The NIFTY 50, ranked</h1>
           <p>Factor columns are percentiles within the index: green is better than most peers, red worse. Click a header to sort; star a row to build a watchlist stored in this browser.</p>
         </div>

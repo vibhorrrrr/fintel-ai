@@ -204,14 +204,24 @@ export function Histogram({ bins }: { bins: { x: number; n: number }[] }) {
   );
 }
 
-export function Sparkline({ values, width = 96, height = 28 }: { values: number[]; width?: number; height?: number }) {
+export function Sparkline({
+  values,
+  width = 96,
+  height = 28,
+  className,
+}: {
+  values: number[];
+  width?: number;
+  height?: number;
+  className?: string;
+}) {
   if (values.length < 2) return null;
   const lo = Math.min(...values), hi = Math.max(...values);
   const y = scale(lo, hi, height - 2, 2), x = scale(0, values.length - 1, 1, width - 1);
   const up = values[values.length - 1] >= values[0];
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden>
-      <path d={values.map((v, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("")} fill="none" stroke={up ? "var(--up)" : "var(--down)"} strokeWidth="1.5" />
+    <svg className={className} width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <path d={values.map((v, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("")} fill="none" stroke={up ? "var(--gain)" : "var(--loss)"} strokeWidth="1.5" />
     </svg>
   );
 }
