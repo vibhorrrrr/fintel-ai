@@ -12,3 +12,4 @@ Thumbs.db
 fintelai-master-context.md
 .env
 graphify-out/
+tsconfig.tsbuildinfo
