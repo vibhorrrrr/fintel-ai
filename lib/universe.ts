@@ -1,11 +1,11 @@
-export type NiftyStock = {
+export type Stock = {
   symbol: string;
   company: string;
   sector: string;
   aliases?: string[];
 };
 
-export const nifty50: NiftyStock[] = [
+export const universe: Stock[] = [
   { symbol: "ADANIENT", company: "Adani Enterprises", sector: "Metals & Mining" },
   { symbol: "ADANIPORTS", company: "Adani Ports & SEZ", sector: "Services", aliases: ["Adani Ports"] },
   { symbol: "APOLLOHOSP", company: "Apollo Hospitals", sector: "Healthcare" },
@@ -58,7 +58,7 @@ export const nifty50: NiftyStock[] = [
   { symbol: "WIPRO", company: "Wipro", sector: "Information Technology" },
 ];
 
-export function findNiftyStock(query: string) {
+export function findStock(query: string) {
   const normalized = query.toUpperCase().replace(/[^A-Z0-9&]/g, "");
   return nifty50.find((stock) => {
     const terms = [stock.symbol, stock.company, ...(stock.aliases ?? [])];
