@@ -99,7 +99,7 @@ export function Nav({ items, nifty }: { items: SearchItem[]; nifty: { level: num
           </nav>
           <div className="nav-right">
             <span className="ticker-pill num">
-              <span>NIFTY 50</span>
+              <span className="ticker-label">NIFTY 50</span>
               <strong>{nifty.level.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</strong>
               <span className={nifty.changePct >= 0 ? "up" : "down"}>
                 {nifty.changePct >= 0 ? "+" : "−"}{(Math.abs(nifty.changePct) * 100).toFixed(2)}%
