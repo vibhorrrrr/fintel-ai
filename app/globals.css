@@ -296,3 +296,11 @@ table.data tbody tr:hover { background: var(--panel-2); }
   .hero { padding-top: 48px; }
   .pad { padding: 18px; }
 }
+
+table.data td.num, table.data td.r { white-space: nowrap; }
+.two { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 720px) {
+  .two { grid-template-columns: 1fr; }
+  .stock-head > div:last-child, .stock-head > div:last-child > div { text-align: left !important; justify-content: flex-start !important; }
+  .nav-search { width: 180px !important; }
+}

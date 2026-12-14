@@ -40,7 +40,7 @@ export default function BacktestPage() {
         </div>
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)", marginTop: 20 }}>
+      <div className="two" style={{ marginTop: 20 }}>
         <div className="table-wrap">
           <table className="data">
             <thead><tr><th>Portfolio</th><th className="r">CAGR</th><th className="r">Volatility</th><th className="r">Sharpe</th><th className="r">Max drawdown</th></tr></thead>
