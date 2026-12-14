@@ -618,15 +618,15 @@ table.data tbody tr:hover { background: var(--surface-2); }
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
+    padding-inline: 13vw;
   }
   .board-grid::-webkit-scrollbar { display: none; }
   .board-col {
-    flex: 0 0 78vw;
-    scroll-snap-align: start;
+    flex: 0 0 74vw;
+    scroll-snap-align: center;
     padding: 8px 16px;
   }
-  .board-col:first-child { padding-left: 0; }
+  .board-col:first-child { padding-left: 16px; }
 
   .layout, .feature { grid-template-columns: 1fr; }
   .sticky { position: static; }
