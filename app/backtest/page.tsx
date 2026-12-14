@@ -72,9 +72,18 @@ export default function BacktestPage() {
         <h2 className="h-sec" style={{ marginBottom: 10 }}>Read this before trusting it</h2>
         <ul className="list">
           <li>Survivorship bias: the universe is today&apos;s NIFTY 50, so stocks that dropped out of the index over the period are missing. This flatters every column, the strategy most.</li>
-          <li>Four years and about {bt.ic.months} independent monthly bets is a short sample. A t-statistic under 2 means the edge could be noise.</li>
+          <li>About {Math.round(bt.ic.months / 12)} years and {bt.ic.months} monthly bets is a short sample. A t-statistic under 2 means the edge could be noise.</li>
           <li>The risk-free rate in the Sharpe ratio is 6.5%. Returns exclude dividends for all three portfolios and taxes for the strategy.</li>
-          <li>Current holdings: {bt.holdings.map((s, i) => <span key={s}>{i ? ", " : ""}<Link className="accent" href={`/stock/${encodeURIComponent(s)}`}>{s}</Link></span>)}.</li>
+          <li>
+            <span>
+              Current holdings, from the last rebalance:
+              <span style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
+                {bt.holdings.map((s) => (
+                  <Link key={s} className="chip mono" href={`/stock/${encodeURIComponent(s)}`} style={{ color: "var(--accent)" }}>{s}</Link>
+                ))}
+              </span>
+            </span>
+          </li>
         </ul>
       </div>
     </div>
