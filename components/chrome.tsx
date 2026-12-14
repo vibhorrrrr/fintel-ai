@@ -108,7 +108,7 @@ export function Nav({ items, nifty }: { items: SearchItem[]; nifty: { level: num
                 <Search items={items} compact />
               </div>
             )}
-            <ThemeToggle className="nav-desktop-only" />
+            <ThemeToggle />
             <button
               ref={menuBtnRef}
               type="button"
