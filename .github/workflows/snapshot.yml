@@ -1,0 +1,31 @@
+name: Refresh market data
+
+on:
+  schedule:
+    # 11:30 UTC = 17:00 IST, after the NSE close, Monday to Friday
+    - cron: "30 11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/snapshot.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet data/snapshot.json; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "fintel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          git commit -m "data: refresh NIFTY 50 snapshot ($(date -u +%F))"
+          git push
