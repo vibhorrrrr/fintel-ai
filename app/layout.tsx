@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Footer, Nav } from "@/components/chrome";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { marketSummary, universe } from "@/lib/research";
 
 const newsreader = Newsreader({
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body>
+        <SmoothScroll />
         <Nav items={items} nifty={{ level: m.level, changePct: m.changePct }} />
         <main id="main">{children}</main>
         <Footer generatedAt={m.generatedAt} />
