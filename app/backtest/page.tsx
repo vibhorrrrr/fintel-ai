@@ -18,7 +18,7 @@ export default function BacktestPage() {
 
   return (
     <div className="wrap" style={{ paddingTop: 40, paddingBottom: 60 }}>
-      <span className="eyebrow">Backtest · {dateLabel(first)} to {dateLabel(last)}</span>
+      <span className="eyebrow">Backtest, {dateLabel(first)} to {dateLabel(last)}</span>
       <h1 className="h-sec" style={{ fontSize: 34, letterSpacing: "-0.035em", margin: "8px 0 10px" }}>Does the momentum factor work here?</h1>
       <p className="prose" style={{ marginTop: 0 }}>
         Each month the strategy ranks every stock on 12-1 month return divided by six-month volatility, using only data
