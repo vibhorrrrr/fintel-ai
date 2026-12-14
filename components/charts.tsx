@@ -25,14 +25,14 @@ function ticks(min: number, max: number, n = 4) {
 }
 
 /** Shared hover logic: maps pointer x to the nearest index. */
-function useHover(count: number, pad: number) {
+function useHover(count: number, pad: number, padR = pad) {
   const ref = useRef<SVGSVGElement>(null);
   const [i, setI] = useState<number | null>(null);
   const onMove = (e: React.PointerEvent) => {
     const r = ref.current?.getBoundingClientRect();
     if (!r) return;
     const x = ((e.clientX - r.left) / r.width) * W;
-    const idx = Math.round(((x - pad) / (W - pad * 2)) * (count - 1));
+    const idx = Math.round(((x - pad) / (W - pad - padR)) * (count - 1));
     setI(Math.max(0, Math.min(count - 1, idx)));
   };
   return { ref, i, onMove, onLeave: () => setI(null) };
@@ -42,7 +42,7 @@ export function LineChart({
   dates, series, height = 280, fmt = "index", rebase = false, area = true,
 }: { dates: string[]; series: Series[]; height?: number; fmt?: Fmt; rebase?: boolean; area?: boolean }) {
   const format = FORMATS[fmt];
-  const H = height, padX = 8, padTop = 14, padBottom = 26;
+  const H = height, padX = 8, padR = 58, padTop = 14, padBottom = 26;
   const data = useMemo(
     () => series.map((s) => ({ ...s, values: rebase ? s.values.map((v) => (v / s.values[0]) * 100) : s.values })),
     [series, rebase],
@@ -51,8 +51,8 @@ export function LineChart({
   const lo = Math.min(...all), hi = Math.max(...all);
   const pad = (hi - lo) * 0.08;
   const y = scale(lo - pad, hi + pad, H - padBottom, padTop);
-  const x = scale(0, dates.length - 1, padX, W - padX);
-  const hover = useHover(dates.length, padX);
+  const x = scale(0, dates.length - 1, padX, W - padR);
+  const hover = useHover(dates.length, padX, padR);
   const path = (vals: number[]) => vals.map((v, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("");
   const labelIdx = [0, Math.floor(dates.length / 3), Math.floor((2 * dates.length) / 3), dates.length - 1];
 
@@ -67,8 +67,8 @@ export function LineChart({
         </defs>
         {ticks(lo - pad, hi + pad).map((t) => (
           <g key={t}>
-            <line className="grid-line" x1={padX} x2={W - padX} y1={y(t)} y2={y(t)} strokeDasharray="2 4" />
-            <text className="axis" x={W - padX} y={y(t) - 4} textAnchor="end">{format(t)}</text>
+            <line className="grid-line" x1={padX} x2={W - padR} y1={y(t)} y2={y(t)} strokeDasharray="2 4" />
+            <text className="axis" x={W - 2} y={y(t) + 3.5} textAnchor="end">{format(t)}</text>
           </g>
         ))}
         {labelIdx.map((k, n) => (
