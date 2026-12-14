@@ -60,8 +60,8 @@ interface GeometryConfig {
 function getGeometry(w: number, h: number): GeometryConfig {
   const isMobile = w < 640;
   const months = isMobile ? MOBILE_MONTHS : DESKTOP_MONTHS;
-  const plotLeft = isMobile ? 76 : 84;
-  const plotRight = w - (isMobile ? 54 : 84);
+  const plotLeft = isMobile ? Math.min(76, Math.max(60, Math.round(w * 0.2))) : 84;
+  const plotRight = w - (isMobile ? Math.min(54, Math.max(42, Math.round(w * 0.14))) : 84);
   const topY = isMobile ? h * 0.23 : h * 0.14;
   const bottomY = isMobile ? h * 0.77 : h * 0.80;
   const dy = (bottomY - topY) / Math.max(1, months.length - 1);
@@ -753,12 +753,14 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
               x={g.isMobile ? 16 : g.plotLeft}
               y={35}
               fill="var(--ink-2)"
-              fontSize={g.isMobile ? "12" : "13"}
+              fontSize={g.isMobile ? "11.5" : "13"}
             >
               {(() => {
                 const iv = interval90(model, 12, INDEX_DEFAULTS);
                 const med = median(model, 12, INDEX_DEFAULTS);
-                return `Middle 90% of outcomes: ${formatPctFromLog(iv.low)} to ${formatPctFromLog(iv.high)} \u00B7 Median ${formatPctFromLog(med)}`;
+                return g.isMobile
+                  ? `90% range: ${formatPctFromLog(iv.low)} to ${formatPctFromLog(iv.high)}`
+                  : `Middle 90% of outcomes: ${formatPctFromLog(iv.low)} to ${formatPctFromLog(iv.high)} \u00B7 Median ${formatPctFromLog(med)}`;
               })()}
             </text>
             <text
@@ -941,7 +943,7 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
 
           {/* Bottom axis ticks & caption */}
           <g className="ridge-chrome">
-            {TICKS.map((tk) => {
+            {TICKS.filter((tk) => !(g.isMobile && g.w < 380 && (tk.label === "\u221215%" || tk.label === "+15%"))).map((tk) => {
               const px = xToPx(tk.log, g);
               return (
                 <g key={tk.label}>
@@ -959,7 +961,7 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
                     y={g.bottomY + 26}
                     textAnchor="middle"
                     fill="var(--ink-3)"
-                    fontSize="12.5"
+                    fontSize={g.isMobile ? "11.5" : "12.5"}
                   >
                     {tk.label}
                   </text>
@@ -968,14 +970,14 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
             })}
 
             <text
-              x={g.isMobile ? g.w - 16 : g.plotRight}
+              x={g.isMobile ? g.w / 2 : g.plotRight}
               y={g.h - 6}
-              textAnchor="end"
+              textAnchor={g.isMobile ? "middle" : "end"}
               fill="var(--ink-3)"
               fontSize={g.isMobile ? "11" : "12.5"}
             >
               {g.isMobile
-                ? `2,000 simulated paths. Illustrative, not a forecast. ${asOfLabel}.`
+                ? `2,000 paths, illustrative. Data as of ${asOfLabel}.`
                 : `Each curve is the spread of outcomes from 2,000 simulated paths. Illustrative, not a forecast. Data as of ${asOfLabel}.`}
             </text>
           </g>
