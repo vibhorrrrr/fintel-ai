@@ -87,7 +87,7 @@ export function Search({ items, compact = false, autoFocus = false }: { items: S
         <span className="kbd">/</span>
       </div>
       {open && (q || !compact) && (
-        <div className="search-menu" role="listbox" id={id}>
+        <div className="search-menu" role="listbox" id={id} data-lenis-prevent>
           {results.length === 0 ? (
             <div className="search-empty">No NIFTY 50 company matches “{q}”.</div>
           ) : (
