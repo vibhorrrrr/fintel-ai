@@ -420,18 +420,52 @@ button, input, select { font: inherit; color: inherit; }
   position: absolute;
   top: 0;
   left: 0;
+  right: 0;
   height: 72px;
   padding-inline: var(--gutter);
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
   font-weight: 500;
   font-size: 16px;
 }
-.preload-counter {
+.preload-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.preload-rule {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 72px;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.preload-status {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.preload-counter-wrap {
   position: fixed;
   left: var(--gutter);
-  bottom: 24px;
+  bottom: clamp(24px, 5vh, 52px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.preload-counter-num {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.preload-counter-label {
   font-size: 14px;
   color: var(--ink-2);
 }

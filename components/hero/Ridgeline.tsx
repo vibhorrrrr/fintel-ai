@@ -146,6 +146,7 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
   const pctHeaderRef = useRef<SVGTextElement>(null);
   const medianLineRef = useRef<SVGPolylineElement>(null);
   const medianDotRefs = useRef<Record<number, SVGCircleElement | null>>({});
+  const todayLineRef = useRef<SVGLineElement>(null);
   const scrubLineRef = useRef<SVGLineElement>(null);
   const scrubLabelRef = useRef<SVGTextElement>(null);
   const readoutTitleRef = useRef<SVGTextElement>(null);
@@ -427,10 +428,27 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
         }
       }, 3000);
 
-      const proxy = { rise: 0, count: 0 };
+      const proxy = { rise: 0, count: 0, tail: 0 };
+      const todayEl = todayLineRef.current;
+      if (todayEl) {
+        const tLen = Math.max(100, g.bottomY - g.topY + 18);
+        todayEl.style.strokeDasharray = `${tLen}`;
+        todayEl.style.strokeDashoffset = `${tLen}`;
+      }
+
+      // Hide tail shading initially so it sweeps in as ridges bloom
+      g.months.forEach((m) => {
+        const tr = tailRectRefs.current[m];
+        if (tr) tr.style.opacity = "0";
+      });
+
       const tl = gsap.timeline({
         onComplete: () => {
           clearTimeout(hardCap);
+          if (todayEl) {
+            todayEl.style.strokeDasharray = "";
+            todayEl.style.strokeDashoffset = "";
+          }
           baselines.forEach((el) => {
             el.style.strokeDasharray = "";
             el.style.strokeDashoffset = "";
@@ -440,21 +458,32 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
             medLine.style.strokeDashoffset = "";
           }
           g.months.forEach((m) => {
+            const tr = tailRectRefs.current[m];
+            if (tr) tr.style.opacity = "1";
             const dot = medianDotRefs.current[m];
-            if (dot) dot.style.opacity = "1";
+            if (dot) {
+              dot.style.opacity = "1";
+              dot.style.transform = "";
+            }
           });
           finishPreloadDOM();
         },
       });
 
       const brandEl = hudRef.current?.querySelector(".preload-brand") ?? null;
-      if (brandEl) tl.fromTo(brandEl, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+      const ruleEl = hudRef.current?.querySelector(".preload-rule") ?? null;
+      const statusEl = hudRef.current?.querySelector(".preload-status") ?? null;
+      if (brandEl) tl.fromTo(brandEl, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
+      if (ruleEl) tl.to(ruleEl, { scaleX: 1, duration: 0.75, ease: "expo.out" }, 0.05);
 
-      // 0.2 - 1.0: baselines draw left to right, back to front
+      // 0.15 - 0.95: Today vertical hairline drops, then baselines draft back to front
+      if (todayEl) {
+        tl.to(todayEl, { strokeDashoffset: 0, duration: 0.55, ease: "power3.out" }, 0.15);
+      }
       tl.to(
         baselines,
-        { strokeDashoffset: 0, duration: 0.5, stagger: 0.05, ease: "expo.out" },
-        0.2,
+        { strokeDashoffset: 0, duration: 0.5, stagger: 0.045, ease: "expo.out" },
+        0.22,
       );
 
       // 1.0: hold point until fonts + model + SVG ready
@@ -467,9 +496,9 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
         }
       }, 1.0);
 
-      // 1.1 - 2.5: ridges rise FRONT (1m) to BACK (12m), 0.6s each, 0.07 stagger
-      const maxDelay = (g.months.length - 1) * 0.07;
-      const totalRiseDur = 0.6 + maxDelay;
+      // 1.05 - 2.35: ridges bloom FRONT (1m) to BACK (12m)
+      const maxDelay = (g.months.length - 1) * 0.065;
+      const totalRiseDur = 0.65 + maxDelay;
       tl.to(
         proxy,
         {
@@ -479,56 +508,74 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
           onUpdate: () => {
             const elapsed = proxy.rise * totalRiseDur;
             g.months.forEach((m, idx) => {
-              const start = idx * 0.07;
-              const local = Math.max(0, Math.min(1, (elapsed - start) / 0.6));
-              // power3.out easing
+              const start = idx * 0.065;
+              const local = Math.max(0, Math.min(1, (elapsed - start) / 0.65));
               st.amps[m] = 1 - Math.pow(1 - local, 3);
             });
             scheduleSync();
           },
         },
-        1.1,
+        1.05,
       );
 
+      // Tail shading sweeps in softly right behind the ridge wave
+      g.months.forEach((m, idx) => {
+        const tr = tailRectRefs.current[m];
+        if (tr) {
+          tl.to(tr, { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.25 + idx * 0.055);
+        }
+      });
+
+      // Large tabular counter counts 0 -> 2,000 in sync
       tl.to(
         proxy,
         {
           count: 2000,
-          duration: 1.4,
+          duration: 1.35,
           ease: "power2.out",
           onUpdate: () => {
             if (counterRef.current) {
-              counterRef.current.textContent = `${Math.round(proxy.count).toLocaleString("en-US")} of 2,000 paths simulated`;
+              counterRef.current.textContent = Math.round(proxy.count).toLocaleString("en-US");
+            }
+            if (statusEl && proxy.count > 1200) {
+              statusEl.textContent = "12 monthly horizons ready";
             }
           },
         },
-        1.1,
+        1.05,
       );
 
-      // 1.7 - 2.3: headline line mask & nav fade in
-      tl.to(".hero-h1-line > span", { y: 0, duration: 0.6, stagger: 0.09, ease: "expo.out" }, 1.7);
-      tl.to(".nav-links, .nav-right, .nav .brand", { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.8);
+      // 1.65 - 2.25: headline line mask & nav fade in
+      tl.to(".hero-h1-line > span", { y: 0, duration: 0.65, stagger: 0.09, ease: "expo.out" }, 1.65);
+      tl.to(".nav-links, .nav-right, .nav .brand", { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.75);
 
-      // 2.1 - 2.6: search, quick links, ranked board, axis chrome
+      // 2.0 - 2.55: search, quick links, ranked board, axis chrome
       tl.fromTo(
         ".hero-lede, .hero-search-wrap, .hero-quick, .board-wrap",
         { opacity: 0, y: 12 },
         { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: "power2.out" },
-        2.1,
+        2.0,
       );
-      tl.to(".ridge-chrome", { opacity: 1, duration: 0.4, ease: "power2.out" }, 2.25);
+      tl.to(".ridge-chrome", { opacity: 1, duration: 0.45, ease: "power2.out" }, 2.15);
 
-      // 2.5 - 2.8: amber median spine draws front to back
-      if (medLine) {
-        tl.to(medLine, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 2.5);
-      }
+      // 2.15 - 2.65: amber median dots ignite & spine draws front to back
       g.months.forEach((m, idx) => {
         const dot = medianDotRefs.current[m];
-        if (dot) tl.to(dot, { opacity: 1, duration: 0.15 }, 2.5 + idx * 0.02);
+        if (dot) {
+          tl.fromTo(
+            dot,
+            { opacity: 0, scale: 0, transformOrigin: "center center" },
+            { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" },
+            2.1 + idx * 0.03,
+          );
+        }
       });
+      if (medLine) {
+        tl.to(medLine, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 2.25);
+      }
 
       if (hudRef.current) {
-        tl.to(hudRef.current, { opacity: 0, duration: 0.25 }, 2.65);
+        tl.to(hudRef.current, { opacity: 0, y: -6, duration: 0.3, ease: "power2.in" }, 2.55);
       }
 
       cleanup = () => {
@@ -725,6 +772,7 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
 
           {/* Today vertical hairline behind ridges */}
           <line
+            ref={todayLineRef}
             x1={todayPx}
             x2={todayPx}
             y1={g.topY - 8}
@@ -937,11 +985,18 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
       {/* Preloader HUD (only visible when html.js-preload is active) */}
       <div ref={hudRef} className="preload-hud" aria-hidden="true">
         <div className="preload-brand">
-          <Mark />
-          <span>Fintel</span>
+          <div className="preload-brand-left">
+            <Mark />
+            <span>Fintel</span>
+          </div>
+          <span className="preload-status">Simulating NIFTY 50 horizons</span>
         </div>
-        <div ref={counterRef} className="preload-counter num">
-          0 of 2,000 paths simulated
+        <div className="preload-rule" />
+        <div className="preload-counter-wrap">
+          <div ref={counterRef} className="preload-counter-num num">
+            0
+          </div>
+          <div className="preload-counter-label">of 2,000 paths simulated</div>
         </div>
       </div>
     </>
