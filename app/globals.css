@@ -274,13 +274,13 @@ button, input, select { font: inherit; color: inherit; }
   font-family: var(--font-display);
   font-variation-settings: "opsz" 72;
   font-weight: 420;
-  font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  font-size: clamp(2.5rem, 4.3vw, 4.9rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
   max-width: 12em;
   text-wrap: balance;
   color: var(--ink);
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
 .hero-h1-line { display: block; overflow: hidden; }

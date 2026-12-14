@@ -60,10 +60,10 @@ interface GeometryConfig {
 function getGeometry(w: number, h: number): GeometryConfig {
   const isMobile = w < 640;
   const months = isMobile ? MOBILE_MONTHS : DESKTOP_MONTHS;
-  const plotLeft = isMobile ? 64 : 84;
-  const plotRight = w - (isMobile ? 60 : 76);
-  const topY = h * 0.14;
-  const bottomY = h * 0.80;
+  const plotLeft = isMobile ? 76 : 84;
+  const plotRight = w - (isMobile ? 54 : 84);
+  const topY = isMobile ? h * 0.23 : h * 0.14;
+  const bottomY = isMobile ? h * 0.77 : h * 0.80;
   const dy = (bottomY - topY) / Math.max(1, months.length - 1);
   return { w, h, isMobile, months, plotLeft, plotRight, topY, bottomY, dy };
 }
@@ -693,20 +693,20 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
           <g className="ridge-chrome">
             <text
               ref={readoutTitleRef}
-              x={g.plotLeft}
+              x={g.isMobile ? 16 : g.plotLeft}
               y={18}
               fill="var(--ink)"
-              fontSize="14"
+              fontSize={g.isMobile ? "13" : "14"}
               fontWeight="500"
             >
               12 months ahead
             </text>
             <text
               ref={readoutRangeRef}
-              x={g.plotLeft}
-              y={36}
+              x={g.isMobile ? 16 : g.plotLeft}
+              y={35}
               fill="var(--ink-2)"
-              fontSize="13"
+              fontSize={g.isMobile ? "12" : "13"}
             >
               {(() => {
                 const iv = interval90(model, 12, INDEX_DEFAULTS);
@@ -716,10 +716,10 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
             </text>
             <text
               ref={readoutStockRef}
-              x={g.plotLeft}
-              y={54}
+              x={g.isMobile ? 16 : g.plotLeft}
+              y={52}
               fill="var(--ink-3)"
-              fontSize="13"
+              fontSize={g.isMobile ? "12" : "13"}
             />
           </g>
 
@@ -739,8 +739,8 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
           <text
             ref={pctHeaderRef}
             className="ridge-chrome"
-            x={g.w - 4}
-            y={g.topY - 16}
+            x={g.w - 16}
+            y={g.isMobile ? 18 : g.topY - 16}
             textAnchor="end"
             fill="var(--ink-3)"
             fontSize="12"
@@ -830,7 +830,7 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
                       pctTextRefs.current[m] = el;
                     }}
                     className="ridge-chrome"
-                    x={g.w - 4}
+                    x={g.w - 16}
                     y={baseY + 4}
                     textAnchor="end"
                     fill="var(--ink-2)"
@@ -920,13 +920,15 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
             })}
 
             <text
-              x={g.plotRight}
-              y={g.h - 8}
+              x={g.isMobile ? g.w - 16 : g.plotRight}
+              y={g.h - 6}
               textAnchor="end"
               fill="var(--ink-3)"
-              fontSize="12.5"
+              fontSize={g.isMobile ? "11" : "12.5"}
             >
-              Each curve is the spread of outcomes from 2,000 simulated paths. Illustrative, not a forecast. Data as of {asOfLabel}.
+              {g.isMobile
+                ? `2,000 simulated paths. Illustrative, not a forecast. ${asOfLabel}.`
+                : `Each curve is the spread of outcomes from 2,000 simulated paths. Illustrative, not a forecast. Data as of ${asOfLabel}.`}
             </text>
           </g>
         </svg>
