@@ -38,8 +38,9 @@ export const metadata: Metadata = {
 const BOOT_SCRIPT = `(() => {
   try {
     var stored = localStorage.getItem("fintel-theme");
-    var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-    var theme = stored === "light" || stored === "dark" ? stored : (prefersLight ? "light" : "dark");
+    var hour = new Date().getHours();
+    var byTime = hour >= 6 && hour < 17 ? "light" : "dark";
+    var theme = stored === "light" || stored === "dark" ? stored : byTime;
     var root = document.documentElement;
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
@@ -57,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const m = marketSummary();
   const items = universe.map(({ symbol, company, sector, aliases }) => ({ symbol, company, sector, aliases }));
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${newsreader.variable} ${plexSans.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${newsreader.variable} ${plexSans.variable}`}>
       <head>
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1A1F" />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EEF2F1" />

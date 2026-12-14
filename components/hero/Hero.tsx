@@ -70,13 +70,13 @@ export function Hero({ asOfLabel, asOfRaw, items, top }: HeroProps) {
         <div className="hero-main">
           <div className="hero-copy">
             <h1 className="hero-h1">
-              <span className="hero-h1-line"><span>Research every NIFTY</span></span>
-              <span className="hero-h1-line"><span>50 stock the way a</span></span>
-              <span className="hero-h1-line"><span>quant desk would.</span></span>
+              <span className="hero-h1-line"><span>Quant-desk research</span></span>
+              <span className="hero-h1-line"><span>for every NIFTY</span></span>
+              <span className="hero-h1-line"><span>50 stock.</span></span>
             </h1>
             <p className="hero-lede">
-              Fintel ranks the index on five factors, values each company with three independent models, and simulates
-              a year of prices to show the range of outcomes. Every number links back to its inputs.
+              Five-factor rankings, three valuation models, and 2,000 simulated price paths for every constituent.
+              Every number links back to its inputs.
             </p>
             <div className="hero-search-wrap">
               <Search items={items} />
