@@ -11,9 +11,11 @@ export const REPO = "https://github.com/vibhorrrrr/fintel-ai";
 export function Mark({ size = 26 }: { size?: number }) {
   return (
     <svg className="brand-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="var(--signal)" />
-      <path d="M8 22 L13 15 L17 18 L24 9" fill="none" stroke="#0D1A1F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="24" cy="9" r="2.2" fill="#0D1A1F" />
+      <rect width="32" height="32" rx="8" fill="#0D1A1F" stroke="var(--rule)" strokeWidth="1" />
+      <path d="M5.5 16.5 C9.5 16.5 11.5 10.5 16 10.5 C20.5 10.5 22.5 16.5 26.5 16.5" fill="none" stroke="#7C98A2" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M5.5 22.5 C10.5 22.5 12.5 13.5 16 13.5 C19.5 13.5 21.5 22.5 26.5 22.5" fill="none" stroke="#EDEFE9" strokeWidth="2.1" strokeLinecap="round" />
+      <line x1="16" y1="10.5" x2="16" y2="23.5" stroke="var(--signal)" strokeWidth="1.9" strokeLinecap="round" />
+      <circle cx="16" cy="10.5" r="2.2" fill="var(--signal)" />
     </svg>
   );
 }
