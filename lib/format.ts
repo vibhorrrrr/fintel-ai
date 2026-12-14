@@ -29,12 +29,12 @@ export function metric(value: number | null, format: "pct" | "x" | "num") {
 
 /** Heat colour for a 0-100 percentile. */
 export function heat(p: number | null | undefined) {
-  if (p == null) return { background: "transparent", color: "var(--faint)" };
+  if (p == null) return { background: "transparent", color: "var(--ink-3)" };
   const t = (p - 50) / 50;
-  const a = Math.min(0.32, Math.abs(t) * 0.32 + 0.04);
+  const pctMix = Math.round(Math.min(26, Math.abs(t) * 24 + 4));
   return t >= 0
-    ? { background: `rgba(91, 201, 138, ${a})`, color: p > 75 ? "#bff0d2" : "var(--ink-2)" }
-    : { background: `rgba(239, 107, 91, ${a})`, color: p < 25 ? "#ffd0c9" : "var(--ink-2)" };
+    ? { background: `color-mix(in srgb, var(--gain) ${pctMix}%, transparent)`, color: p > 75 ? "var(--gain-ink)" : "var(--ink-2)" }
+    : { background: `color-mix(in srgb, var(--loss) ${pctMix}%, transparent)`, color: p < 25 ? "var(--loss-ink)" : "var(--ink-2)" };
 }
 
 export const dateLabel = (iso: string) =>
