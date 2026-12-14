@@ -88,7 +88,7 @@ export default async function StockPage({ params }: Props) {
             </div>
           </section>
 
-          <section className="grid" style={{ gridTemplateColumns: "1fr 1fr" }}>
+          <section className="two">
             <div className="panel pad">
               <div className="eyebrow" style={{ marginBottom: 12 }}>What supports it</div>
               <ul className="list good">{r.thesis.strengths.map((x) => <li key={x}>{x}</li>)}</ul>
