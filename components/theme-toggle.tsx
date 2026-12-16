@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
-function applyTheme(next: Theme) {
+function currentPeriod(): "day" | "night" {
+  const hour = new Date().getHours();
+  return hour >= 6 && hour < 17 ? "day" : "night";
+}
+
+function applyTheme(next: Theme, persist = true) {
   const root = document.documentElement;
   root.setAttribute("data-theme", next);
   root.style.colorScheme = next;
@@ -12,21 +17,50 @@ function applyTheme(next: Theme) {
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
     m.setAttribute("content", color);
   });
-  try {
-    localStorage.setItem("fintel-theme", next);
-  } catch {
-    // ignore storage errors
+  if (persist) {
+    try {
+      localStorage.setItem(
+        "fintel-theme-v2",
+        JSON.stringify({ theme: next, period: currentPeriod() }),
+      );
+    } catch {
+      // ignore storage errors
+    }
   }
+  window.dispatchEvent(new CustomEvent("fintel-theme-change", { detail: next }));
 }
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const current = document.documentElement.getAttribute("data-theme");
     if (current === "light" || current === "dark") {
       setTheme(current);
     }
+
+    const onThemeChange = (e: Event) => {
+      const next = (e as CustomEvent<Theme>).detail;
+      if (next === "light" || next === "dark") setTheme(next);
+    };
+    window.addEventListener("fintel-theme-change", onThemeChange);
+
+    // Auto-switch when local time crosses 06:00 or 17:00
+    let lastPeriod = currentPeriod();
+    const timer = window.setInterval(() => {
+      const nextPeriod = currentPeriod();
+      if (nextPeriod !== lastPeriod) {
+        lastPeriod = nextPeriod;
+        const nextTheme: Theme = nextPeriod === "day" ? "light" : "dark";
+        applyTheme(nextTheme, false);
+        setTheme(nextTheme);
+      }
+    }, 60_000);
+
+    return () => {
+      window.removeEventListener("fintel-theme-change", onThemeChange);
+      window.clearInterval(timer);
+    };
   }, []);
 
   const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
