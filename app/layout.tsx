@@ -37,10 +37,14 @@ export const metadata: Metadata = {
 
 const BOOT_SCRIPT = `(() => {
   try {
-    var stored = localStorage.getItem("fintel-theme");
     var hour = new Date().getHours();
-    var byTime = hour >= 6 && hour < 17 ? "light" : "dark";
-    var theme = stored === "light" || stored === "dark" ? stored : byTime;
+    var period = hour >= 6 && hour < 17 ? "day" : "night";
+    var byTime = period === "day" ? "light" : "dark";
+    var raw = localStorage.getItem("fintel-theme-v2");
+    var parsed = raw ? JSON.parse(raw) : null;
+    var theme = parsed && parsed.period === period && (parsed.theme === "light" || parsed.theme === "dark")
+      ? parsed.theme
+      : byTime;
     var root = document.documentElement;
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;

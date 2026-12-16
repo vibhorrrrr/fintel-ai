@@ -1,53 +1,7 @@
-/* Fintel design system: Basalt (dark) and Paper (light).
+/* Fintel design system: Paper (light, primary) and Basalt (dark).
    Display in Newsreader; UI, prose, and tabular numbers in IBM Plex Sans. */
 
 :root,
-:root[data-theme="dark"] {
-  --bg: #0D1A1F;
-  --surface: #12242B;
-  --surface-2: #172D36;
-  --rule: #23414B;
-  --ink: #EDEFE9;
-  --ink-2: #A9C4CE;
-  --ink-3: #7C98A2;
-  --ridge-fill: #11262D;
-  --ridge-tail: #245462;
-  --signal: #F2B33D;
-  --signal-ink: #F2B33D;
-  --focus-ring: #F2B33D;
-  --gain: #3FD0A3;
-  --gain-ink: #3FD0A3;
-  --loss: #FF7A5C;
-  --loss-ink: #FF7A5C;
-
-  /* Legacy component aliases mapped to tokens */
-  --bg-2: #102026;
-  --panel: var(--surface);
-  --panel-2: var(--surface-2);
-  --line: var(--rule);
-  --line-2: var(--rule);
-  --muted: var(--ink-2);
-  --faint: var(--ink-3);
-  --accent: var(--signal);
-  --accent-ink: #0D1A1F;
-  --accent-soft: color-mix(in srgb, var(--signal) 14%, transparent);
-  --up: var(--gain-ink);
-  --up-soft: color-mix(in srgb, var(--gain) 14%, transparent);
-  --down: var(--loss-ink);
-  --down-soft: color-mix(in srgb, var(--loss) 14%, transparent);
-  --blue: #7AA7E8;
-  --nav-bg: rgba(13, 26, 31, 0.86);
-  --tooltip-bg: rgba(18, 36, 43, 0.96);
-  --radius: 12px;
-  --radius-sm: 8px;
-
-  --font-display: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
-  --wrap: 1440px;
-  --gutter: clamp(20px, 4vw, 64px);
-  color-scheme: dark;
-}
-
 :root[data-theme="light"] {
   --bg: #EEF2F1;
   --surface: #F8FAF9;
@@ -66,6 +20,7 @@
   --loss: #C2432A;
   --loss-ink: #A93820;
 
+  /* Legacy component aliases mapped to tokens */
   --bg-2: #E6ECEB;
   --panel: var(--surface);
   --panel-2: var(--surface-2);
@@ -83,7 +38,52 @@
   --blue: #2B5EA8;
   --nav-bg: rgba(238, 242, 241, 0.88);
   --tooltip-bg: rgba(248, 250, 249, 0.98);
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
+  --wrap: 1440px;
+  --gutter: clamp(20px, 4vw, 64px);
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0D1A1F;
+  --surface: #12242B;
+  --surface-2: #172D36;
+  --rule: #23414B;
+  --ink: #EDEFE9;
+  --ink-2: #A9C4CE;
+  --ink-3: #7C98A2;
+  --ridge-fill: #11262D;
+  --ridge-tail: #245462;
+  --signal: #F2B33D;
+  --signal-ink: #F2B33D;
+  --focus-ring: #F2B33D;
+  --gain: #3FD0A3;
+  --gain-ink: #3FD0A3;
+  --loss: #FF7A5C;
+  --loss-ink: #FF7A5C;
+
+  --bg-2: #102026;
+  --panel: var(--surface);
+  --panel-2: var(--surface-2);
+  --line: var(--rule);
+  --line-2: var(--rule);
+  --muted: var(--ink-2);
+  --faint: var(--ink-3);
+  --accent: var(--signal);
+  --accent-ink: #0D1A1F;
+  --accent-soft: color-mix(in srgb, var(--signal) 14%, transparent);
+  --up: var(--gain-ink);
+  --up-soft: color-mix(in srgb, var(--gain) 14%, transparent);
+  --down: var(--loss-ink);
+  --down-soft: color-mix(in srgb, var(--loss) 14%, transparent);
+  --blue: #7AA7E8;
+  --nav-bg: rgba(13, 26, 31, 0.86);
+  --tooltip-bg: rgba(18, 36, 43, 0.96);
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
