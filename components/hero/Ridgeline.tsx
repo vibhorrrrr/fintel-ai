@@ -943,7 +943,7 @@ export function Ridgeline({ asOfLabel, asOfRaw, activeStock }: RidgelineProps) {
 
           {/* Bottom axis ticks & caption */}
           <g className="ridge-chrome">
-            {TICKS.filter((tk) => !(g.isMobile && g.w < 380 && (tk.label === "\u221215%" || tk.label === "+15%"))).map((tk) => {
+            {TICKS.filter((tk) => !(g.isMobile && g.w < 520 && (tk.label === "\u221215%" || tk.label === "+15%"))).map((tk) => {
               const px = xToPx(tk.log, g);
               return (
                 <g key={tk.label}>
