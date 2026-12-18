@@ -2,7 +2,7 @@
 
 **Quant research for the NIFTY 50.** Every constituent gets a factor score, three fair-value models, a one-year Monte Carlo risk range and a plain-English thesis, all built from real NSE market data. A walk-forward backtest checks whether the price factors actually work.
 
-**Live:** https://fintel-ai.onrender.com · [Methodology](https://fintel-ai.onrender.com/methodology) · [Backtest](https://fintel-ai.onrender.com/backtest)
+**Live:** https://fintel-vibhor.vercel.app · [Methodology](https://fintel-vibhor.vercel.app/methodology) · [Backtest](https://fintel-vibhor.vercel.app/backtest)
 
 ![Landing page](docs/home.webp)
 
@@ -31,7 +31,7 @@ lib/research.ts           assembles reports, screener rows and market summary
 app/                      Next.js 16 App Router: static report pages, screener, backtest, APIs
 ```
 
-- **Data pipeline.** A GitHub Action runs every weekday after the NSE close, refreshes the snapshot and commits it; Render redeploys on the push. All 50 report pages are pre-rendered at build time, and a `/api/quote` endpoint layers a live (delayed) price on top.
+- **Data pipeline.** A GitHub Action runs every weekday after the NSE close, refreshes the snapshot and commits it; the host redeploys on the push. All 50 report pages are pre-rendered at build time, and a `/api/quote` endpoint layers a live (delayed) price on top.
 - **Deterministic.** The same snapshot always produces the same report: simulations are seeded per ticker and there are no hand-entered scores.
 - **No chart library.** Charts are hand-written SVG with hover tooltips, so the client bundle stays small.
 - **Ridgeline hero.** The landing page draws a ridgeline of simulated one-year outcomes: 2,000 seeded GARCH(1,1) paths with Student-t shocks, smoothed into a density per month and rescaled to any stock's volatility without re-simulating (`lib/ridgeline/model.ts`). It is server-rendered, so it shows without JavaScript.
@@ -55,7 +55,9 @@ Optional: set `ANTHROPIC_API_KEY` to answer report questions with Claude (`CLAUD
 
 ## Deploy
 
-`render.yaml` defines a free Node web service. On Render choose **New → Blueprint**, pick this repository, and it builds with `npm ci && npm run build` and starts with `npm start`.
+The live site runs on **Vercel** (framework preset Next.js, functions in Mumbai, `bom1`): import the repository and deploy; no configuration file is needed. `ANTHROPIC_API_KEY` is optional.
+
+`render.yaml` still defines a free Node web service as an alternative. On Render choose **New → Blueprint**, pick this repository, and it builds with `npm ci && npm run build` and starts with `npm start`.
 
 ## Honest limits
 

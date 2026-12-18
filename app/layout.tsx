@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "https://fintel-ai.onrender.com"),
+  metadataBase: new URL(process.env.SITE_URL ?? "https://fintel-vibhor.vercel.app"),
   title: { default: "Fintel — Quant research for the NIFTY 50", template: "%s — Fintel" },
   description:
     "Factor scores, fair-value models, Monte Carlo risk ranges and a walk-forward backtest for every NIFTY 50 stock, built from live NSE data.",
