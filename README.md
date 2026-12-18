@@ -34,6 +34,8 @@ app/                      Next.js 16 App Router: static report pages, screener, 
 - **Data pipeline.** A GitHub Action runs every weekday after the NSE close, refreshes the snapshot and commits it; Render redeploys on the push. All 50 report pages are pre-rendered at build time, and a `/api/quote` endpoint layers a live (delayed) price on top.
 - **Deterministic.** The same snapshot always produces the same report: simulations are seeded per ticker and there are no hand-entered scores.
 - **No chart library.** Charts are hand-written SVG with hover tooltips, so the client bundle stays small.
+- **Ridgeline hero.** The landing page draws a ridgeline of simulated one-year outcomes: 2,000 seeded GARCH(1,1) paths with Student-t shocks, smoothed into a density per month and rescaled to any stock's volatility without re-simulating (`lib/ridgeline/model.ts`). It is server-rendered, so it shows without JavaScript.
+- **Light and dark themes.** The theme follows the time of day by default; a manual choice holds until the next day/night change.
 - **Tested.** `vitest` covers the statistics, valuation inversion, simulation reproducibility and backtest invariants. CI runs type-check, tests and a production build.
 
 | Screener | Backtest |
