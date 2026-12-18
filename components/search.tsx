@@ -73,7 +73,7 @@ export function Search({ items, compact = false, autoFocus = false }: { items: S
           aria-controls={id}
           aria-autocomplete="list"
           aria-label="Search NIFTY 50 companies"
-          placeholder={compact ? "Search stocks" : "Search a NIFTY 50 company, e.g. Infosys, HUL, L&T"}
+          placeholder={compact ? "Search stocks" : "Search a NIFTY 50 company"}
           onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
@@ -87,7 +87,7 @@ export function Search({ items, compact = false, autoFocus = false }: { items: S
         <span className="kbd">/</span>
       </div>
       {open && (q || !compact) && (
-        <div className="search-menu" role="listbox" id={id}>
+        <div className="search-menu" role="listbox" id={id} data-lenis-prevent>
           {results.length === 0 ? (
             <div className="search-empty">No NIFTY 50 company matches “{q}”.</div>
           ) : (
